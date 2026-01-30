@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: theme('colors.border');
+  }
+
+  body {
+    background-color: theme('colors.background');
+    color: theme('colors.foreground');
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    background: linear-gradient(to right, theme('colors.primary.DEFAULT'), theme('colors.secondary.DEFAULT'));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-hover {
+    transition: all 0.2s;
+  }
+
+  .card-hover:hover {
+    border-color: theme('colors.primary.DEFAULT / 50%');
+    box-shadow: 0 10px 15px -3px theme('colors.primary.DEFAULT / 5%');
+  }
+}
+
+/* Syntax highlighting for code blocks */
+.hljs {
+  background: transparent;
+}
+
+pre code.hljs {
+  padding: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: theme('colors.background');
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: theme('colors.border');
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: theme('colors.muted.foreground / 30%');
+}
+
+/* Markdown prose styling */
+.prose {
+  color: theme('colors.foreground');
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: theme('colors.foreground');
+  font-weight: 600;
+}
+
+.prose a {
+  color: theme('colors.primary.DEFAULT');
+}
+
+.prose a:hover {
+  color: theme('colors.primary.DEFAULT / 80%');
+}
+
+.prose code {
+  background-color: theme('colors.muted.DEFAULT');
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-family: theme('fontFamily.mono');
+}
+
+.prose pre {
+  background-color: theme('colors.muted.DEFAULT');
+  border: 1px solid theme('colors.border');
+  border-radius: 0.5rem;
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.prose blockquote {
+  border-left-color: theme('colors.primary.DEFAULT');
+}
+
+.prose strong {
+  color: theme('colors.foreground');
+}
+
+.prose ul,
+.prose ol {
+  color: theme('colors.muted.foreground');
+}
